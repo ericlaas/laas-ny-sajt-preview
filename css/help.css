@@ -1,0 +1,149 @@
+/* LAAS · the help pages and the app page (pages made by tools/port_help.py from today's help pages, word for word).
+   The building blocks keep today's names: support-opening (the page head), story-section (a white panel), visual-guide-steps
+   (numbered steps with a picture), guide-steps (the numbered "try this" lists), guide-note (a quiet note) and so on. */
+
+/* the page head: back link, title, one line */
+.hp .support-opening { display: grid; justify-items: center; text-align: center; gap: clamp(14px, 1.5vw, 24px); padding: clamp(44px, 7vw, 112px) 0 clamp(32px, 4.6vw, 72px); }
+.hp .support-opening h1 { font-size: clamp(44px, 9.6vw, 104px); line-height: .98; letter-spacing: -.04em; max-width: 10.5em; text-wrap: balance; }
+.hp .support-opening > p { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.45; max-width: 32em; color: var(--slate); text-wrap: balance; }
+.back-help { display: inline-flex; align-items: center; gap: .5em; font: 500 .9em/1.2 var(--head); color: var(--slate); }
+.back-help::before { content: ""; width: .45em; height: .45em; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.back-help:hover { color: var(--ink); }
+.eyebrow { display: block; font: 500 .78em/1.2 var(--head); letter-spacing: .14em; color: var(--slate); }
+.findmy-brand-line { display: block; font-size: .42em; letter-spacing: -.01em; color: var(--slate); margin-bottom: .15em; }
+.findmy-official-badge { padding: 12px 18px; border-radius: var(--r-s); background: var(--ink); }
+.findmy-official-badge img { display: block; height: 34px; width: auto; }
+.setup-app-badges, .app-downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.setup-app-badges img, .app-downloads img { display: block; height: 46px; width: auto; }
+.mount-hole-reference { display: block; width: min(100%, 520px); border-radius: var(--r); overflow: hidden; }
+.mount-hole-reference img { display: block; width: 100%; height: auto; }
+
+/* a white panel per part of the page */
+.hp .story-section { display: grid; gap: clamp(16px, 2vw, 28px); justify-items: start; background: var(--white); border-radius: var(--r); padding: clamp(24px, 4.4vw, 72px) clamp(20px, 4.4vw, 72px); }
+.hp .story-section + .story-section, .hp .guide-chips + .story-section, .hp .manual-actions + .guide-chips { margin-top: 12px; }
+.hp .story-section h2 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.hp .story-section > p { max-width: 40em; line-height: 1.55; }
+.hp .story-section.help-return { background: none; padding: clamp(28px, 4vw, 56px) 0 0; justify-items: center; }
+.hp .text-link { font-family: var(--head); font-weight: 500; }
+.setup-compatibility { color: var(--slate); font-size: .94em; }
+.setup-compatibility a { color: var(--deep-teal); text-decoration: underline; text-underline-offset: 3px; }
+.guide-format-choice { display: contents; }
+.guide-format-choice > a { color: var(--deep-teal); font: 500 1em/1.2 var(--head); }
+
+/* LAAS's own animation in a panel */
+.hp .hlottie { width: min(100%, 560px); justify-self: center; border-radius: var(--r-s); background: var(--chalk); }
+
+/* numbered steps with a picture: cards in a row */
+.visual-guide-steps { display: grid; gap: 12px; width: 100%; counter-reset: none; }
+.visual-guide-steps > li { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-s); background: var(--chalk); overflow: hidden; }
+.visual-guide-steps .step-image-link, .visual-guide-steps .blinking-example { position: relative; display: block; order: -1; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #dcdcd9; }
+.visual-guide-steps .step-image-link img, .visual-guide-steps .blinking-example video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.visual-guide-steps .step-image-link:hover img { transform: scale(1.03); }
+.visual-guide-steps .step-image-link span { position: absolute; right: 10px; bottom: 10px; padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, .9); font: 500 12px/1 var(--head); color: var(--ink); }
+.visual-guide-steps .blinking-example figcaption { position: absolute; left: 10px; bottom: 10px; padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, .9); font: 500 12px/1.2 var(--head); }
+.visual-step-copy { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-content: start; padding: clamp(16px, 1.6vw, 24px); }
+.visual-step-number { grid-row: 1 / 3; display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--deep-teal); color: #fff; font: 500 .82em/1 var(--head); }
+.visual-step-copy h3 { font: 500 clamp(17px, 1.3vw, 20px)/1.25 var(--head); letter-spacing: -.01em; align-self: center; }
+.visual-step-copy p { color: var(--slate); font-size: .95em; line-height: 1.5; }
+
+/* a quiet note */
+.guide-note { width: 100%; padding: 16px 20px; border-radius: var(--r-s); background: var(--chalk); line-height: 1.5; }
+.guide-note strong { font-family: var(--head); font-weight: 500; }
+.access-roles { display: grid; gap: 10px; width: 100%; }
+.access-roles > div { padding: 18px 20px; border-radius: var(--r-s); background: var(--chalk); }
+.access-roles dt { font: 500 1.06em/1.2 var(--head); margin-bottom: 4px; }
+.access-roles dd { color: var(--slate); line-height: 1.5; }
+
+/* what comes next, and "you're set" */
+.setup-next, .guide-complete { display: grid; gap: 12px; justify-items: start; width: 100%; padding: clamp(20px, 2.4vw, 36px); border-radius: var(--r-s); background: var(--chalk); }
+.setup-next h2, .setup-next h3, .guide-complete h2 { font: 500 clamp(22px, 2.2vw, 30px)/1.1 var(--head); letter-spacing: -.02em; }
+.setup-next .btn span, .guide-complete .btn span { margin-left: .2em; }
+.complete-check { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--deep-teal); color: #fff; font-size: 22px; }
+
+/* two ways to mount: picture cards */
+.mount-picture-choices { display: grid; gap: 12px; width: 100%; }
+.mount-picture-choices > a { display: grid; border-radius: var(--r-s); background: var(--chalk); overflow: hidden; transition: transform .25s var(--ease); }
+.mount-picture-choices > a:hover { transform: translateY(-3px); }
+.mount-picture-choices img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.mount-picture-choices > a > div { display: grid; gap: 4px; padding: 18px 20px 20px; }
+.mount-picture-choices h4 { font: 500 1.1em/1.25 var(--head); }
+.mount-picture-choices p { color: var(--slate); font-size: .95em; }
+.mount-picture-choices span { margin-top: 6px; color: var(--deep-teal); font: 500 .95em/1.2 var(--head); }
+.story-section .mount-picture-choices { margin-top: 4px; }
+
+/* "try this": the numbered lists on the trouble pages */
+.hp .support-opening .guide-steps, .hp .support-opening .focused-intro { justify-self: stretch; text-align: left; }
+.guide-steps { display: grid; gap: 12px; width: min(100%, 900px); margin-inline: auto; counter-reset: gs; }
+.guide-steps > li { counter-increment: gs; display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: clamp(20px, 2.4vw, 36px); border-radius: var(--r); background: var(--white); line-height: 1.55; }
+.guide-steps > li::before { content: counter(gs); display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--deep-teal); color: #fff; font: 500 .9em/1 var(--head); }
+.guide-steps > li > div { display: grid; gap: 10px; justify-items: start; }
+.guide-steps h2, .guide-steps h3 { font: 500 clamp(19px, 1.6vw, 24px)/1.25 var(--head); letter-spacing: -.015em; }
+.guide-steps p { color: var(--ink); }
+.guide-steps .focused-note, .restart-note { color: var(--slate); font-size: .94em; }
+.focused-intro { color: var(--slate); max-width: 900px; margin-inline: auto; }
+.guide-steps details { width: 100%; }
+.guide-steps summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .5em; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--chalk); font: 500 .92em/1 var(--head); color: var(--deep-teal); }
+.guide-steps summary::-webkit-details-marker { display: none; }
+.guide-steps summary::after { content: ""; width: .42em; height: .42em; margin-top: -.2em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .3s var(--ease); }
+.guide-steps details[open] summary::after { transform: rotate(-135deg); margin-top: .2em; }
+.guide-steps details[open] > :not(summary) { margin-top: 12px; }
+.restart-options { display: grid; gap: 10px; }
+.restart-options > div { display: grid; gap: 8px; justify-items: start; padding: 18px 20px; border-radius: var(--r-s); background: var(--chalk); }
+.restart-options h3 { font-size: 1.1em; }
+.guide-watch { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: #fff; font: 500 .88em/1 var(--head); }
+.restart-source, .recovery-contact a { color: var(--deep-teal); text-decoration: underline; text-underline-offset: 3px; }
+.recovery-contact { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.urgent-last-step > div { gap: 16px !important; }
+.urgent-call { display: inline-flex; flex-wrap: wrap; gap: .3em .6em; align-items: center; min-height: 54px; padding: 0 24px; border-radius: 999px; background: var(--deep-teal); color: #fff; font: 500 1.02em/1.2 var(--head); }
+.urgent-call span { font-weight: 600; }
+.keep-moving-next strong { font-family: var(--head); font-weight: 500; }
+.urgent-coverage { display: grid; gap: 10px; width: 100%; padding: clamp(18px, 2.2vw, 30px); border-radius: var(--r-s); background: var(--chalk); }
+.urgent-coverage h3 { margin-top: 8px; font: 500 1.05em/1.3 var(--head); }
+.support-warranty-logo { width: 140px; height: auto; }
+.urgent-coverage .text-link { color: var(--deep-teal); }
+
+/* chips: jump to a part of the page */
+.guide-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.guide-chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--white); font: 500 .92em/1 var(--head); transition: background-color .2s; }
+.guide-chips a:hover { background: var(--deep-teal); color: #fff; }
+
+/* the video page: one card per guide */
+.video-library { display: grid; gap: 12px; }
+.video-library article { display: grid; gap: 12px; align-content: start; padding: 12px 12px 20px; border-radius: var(--r); background: var(--white); scroll-margin-top: 90px; }
+.video-library .vcard__pic { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r-s); overflow: hidden; background: var(--chalk); }
+.video-library .vcard__pic { display: grid; }
+.video-library .vcard__pic img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+.video-library .vcard__pic img.is-on, .video-library .vcard__pic img:first-child:only-child { opacity: 1; }
+.video-library .hlottie { width: 100%; aspect-ratio: 4 / 3; }
+.video-library h3 { padding-inline: 8px; font: 500 1.15em/1.2 var(--head); letter-spacing: -.01em; }
+.video-library .text-link { padding-inline: 8px; color: var(--deep-teal); }
+
+/* the manual: download and print */
+.manual-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.manual-actions a, .manual-actions button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 500 .98em/1 var(--head); }
+.download-manual { background: var(--deep-teal); color: #fff; }
+.manual-print { background: var(--white); color: var(--ink); cursor: pointer; }
+.hp .story-section[id] { scroll-margin-top: 90px; }
+
+/* the app page */
+.hp--app .support-heading { padding: clamp(44px, 7vw, 112px) 0 clamp(28px, 4vw, 56px); text-align: center; }
+.hp--app .support-heading h1 { font-size: clamp(44px, 9.6vw, 104px); line-height: .98; letter-spacing: -.04em; }
+.download-grid { display: grid; gap: 12px; }
+.download-panel { display: grid; gap: 22px; justify-items: center; padding: clamp(32px, 5vw, 72px) 24px; border-radius: var(--r); background: var(--white); text-align: center; }
+.download-panel h2 { font: 500 clamp(24px, 2.6vw, 36px)/1.1 var(--head); letter-spacing: -.02em; }
+.next-step { padding-top: clamp(28px, 4vw, 56px); text-align: center; }
+.next-step .text-link { color: var(--deep-teal); font: 500 1.05em/1.2 var(--head); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 700px) {
+  .visual-guide-steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .mount-picture-choices, .access-roles, .restart-options, .download-grid { grid-template-columns: 1fr 1fr; }
+  .video-library { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+  .video-library { grid-template-columns: repeat(4, 1fr); }
+}
+@media print {
+  .nav, .promo, .foot, .help, .manual-actions, .guide-chips, .hlottie, .consent { display: none !important; }
+  .hp .story-section { padding: 0; break-inside: avoid; }
+  .visual-guide-steps > li { break-inside: avoid; }
+}

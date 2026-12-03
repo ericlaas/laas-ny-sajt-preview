@@ -102,6 +102,21 @@
     });
   });
 
+  /* step pictures that play one after another (the video page): each picture shows for SLIDE ms during the card's turn */
+  const SLIDE = 2600;
+  document.querySelectorAll('[data-slides]').forEach(box => {
+    const pics = [...box.children];
+    let i = 0, timer = 0;
+    const show = k => { i = k % pics.length; pics.forEach((p, n) => p.classList.toggle('is-on', n === i)); };
+    show(0);
+    if (still) return;
+    items.push({
+      el: box, step: stepOf(box), seen: false,
+      go() { clearInterval(timer); show(0); timer = setInterval(() => show(i + 1), SLIDE); return SLIDE * pics.length; },
+      rest() { clearInterval(timer); show(0); }
+    });
+  });
+
   /* LAAS's own drawn animations: the ones from the app that today's help pages show (img/guides/<name>.json, in their own
      colours, which are the brand guide's illustration colours). The player (js/vendor/lottie-light.min.js) and the file are
      fetched when the page has loaded and the box comes near the screen. data-box is the part of the animation's own canvas to show; data-still is
