@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ECECEA">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=3531e372">
+<noscript><style>.reveal{opacity:1;transform:none}.dim{color:inherit}</style></noscript>
+<link rel="stylesheet" href="css/pages.css?v=b4eea03a">
+<!-- the page arrives with step 1 open and the others closed, so nothing jumps when the script starts; without a script every step shows -->
+<noscript><style>.gwiz.is-ready{grid-template-columns:1fr}.gwiz.is-ready>.gstep{display:block}.gwiz.is-ready .gstep>.gstep__body{display:grid!important;visibility:visible!important;opacity:1!important;margin-top:8px}.gwiz .gstep__tab{background:var(--white)!important;color:var(--ink)!important;cursor:default}.gwiz .gstep__tab::after{display:none}</style></noscript>
+<title>Ring-Lock manual and guides: set up, mount and use · LAAS</title>
+<meta name="description" content="Set up your Ring-Lock: get the LAAS app, pair it, mount it with frame holes or Flex-Mount, add it to Apple Find My, then lock, share and charge.">
+<link rel="canonical" href="https://laaslocks.com/guides.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ring-Lock manual and guides: set up, mount and use · LAAS">
+<meta property="og:description" content="Set up your Ring-Lock: get the LAAS app, pair it, mount it with frame holes or Flex-Mount, add it to Apple Find My, then lock, share and charge.">
+<meta property="og:image" content="https://laaslocks.com/img/og-ring-lock.jpg">
+<meta property="og:url" content="https://laaslocks.com/guides.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="promo" id="promo" role="region" aria-label="Offer">
+  <p data-draft><b>€129</b> · Introductory price through 31 December 2026</p>
+  <button class="promo__x" type="button" aria-label="Close offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="./#top" aria-label="LAAS, to the start page"><img src="img/logo-ink.svg" alt="LAAS" width="120" height="31"></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="./#buy">Ring-Lock</a>
+    <a href="faq.html">FAQ</a>
+    <a href="help.html">Help &amp; Guides</a>
+    <a href="about.html">About LAAS</a>
+  </nav>
+  <div class="nav__right">
+    <button class="nav__cart" type="button" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nav__count" data-cart-count hidden>0</span></button>
+    <a class="btn btn--pri nav__buy" href="./#buy">Buy now <span class="btn__price">€129</span></a>
+    <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="./#buy">Ring-Lock</a>
+    <a href="./#fit">Will it fit?</a>
+    <a href="help.html">Help &amp; Guides</a>
+    <a href="faq.html">FAQ</a>
+    <a href="about.html">About LAAS</a>
+  </nav>
+  <a class="btn btn--pri" href="./#buy">Buy now <span class="btn__price">€129</span></a>
+</div>
+
+<!-- Manual & guides: the words of today's guides page (and of its step data), word for word.
+     Every step is shown as a small drawn animation instead of photos and screenshots: a phone, the lock, a button, a light.
+     The drawings are in this file (inline SVG), their look and movement in css/pages.css, the step player in js/guides.js.
+     The pages behind "Read the illustrated steps" are not rebuilt yet: they open on today's laaslocks.com. -->
+<main id="main" class="page">
+
+<!-- shapes used in several drawings -->
+<svg class="g-defs" aria-hidden="true" focusable="false">
+  <symbol id="g-phone" viewBox="0 0 124 256"><rect class="g-w" x="1" y="1" width="122" height="254" rx="22"/><rect class="g-ink" x="45" y="11" width="34" height="8" rx="4"/></symbol>
+  <symbol id="g-frame" viewBox="0 0 124 256"><rect class="g-line" x="1" y="1" width="122" height="254" rx="22"/><rect class="g-ink" x="45" y="11" width="34" height="8" rx="4"/></symbol>
+  <clipPath id="g-scr"><rect x="59" y="23" width="122" height="254" rx="22"/></clipPath>
+  <clipPath id="g-scr-d"><rect x="150.8" y="14.8" width="98.4" height="204.4" rx="17.7"/></clipPath>
+  <clipPath id="g-scr-f"><rect x="139" y="23" width="122" height="254" rx="22"/></clipPath>
+  <clipPath id="g-icon"><rect x="24" y="100" width="88" height="88" rx="20"/></clipPath>
+  <clipPath id="g-shot0"><rect x="24" y="284" width="128" height="277" rx="14"/></clipPath>
+  <clipPath id="g-shot1"><rect x="164" y="284" width="128" height="277" rx="14"/></clipPath>
+  <clipPath id="g-shot2"><rect x="304" y="284" width="128" height="277" rx="14"/></clipPath>
+  <clipPath id="g-scr-a"><rect x="34.65" y="28.64" width="78.7" height="163.7" rx="14.2"/></clipPath>
+  <clipPath id="g-scr-b"><rect x="206.65" y="28.64" width="78.7" height="163.7" rx="14.2"/></clipPath>
+  <clipPath id="g-crop"><rect x="40" y="30" width="320" height="240" rx="12"/></clipPath>
+  <clipPath id="g-crop-s"><rect x="204" y="84" width="176" height="132" rx="10"/></clipPath>
+</svg>
+
+<header class="phead">
+  <p class="kicker"><a class="link" href="help.html">Help &amp; Guides</a></p>
+  <h1>New lock? Start here.</h1>
+</header>
+
+<!-- four steps, one at a time: the numbered headings lead between them (js/guides.js opens and closes them; step 1 is open from the start) -->
+<ol class="gwiz is-ready" id="download">
+  <li class="gstep is-open">
+    <h2 class="gstep__head"><button type="button" class="gstep__tab" aria-controls="gstep-1" aria-expanded="true"><span class="gcard__n">1</span><span>Download the LAAS app.</span></button></h2>
+    <div class="gstep__body gcard gstep__body--split" id="gstep-1">
+      <div class="gstage gstage--low">
+        <svg class="gfx" viewBox="0 0 400 220" role="img" aria-label="The LAAS app in the App Store, on a phone" data-loop data-ms="8800">
+          <g clip-path="url(#g-scr-d)"><g class="g-ios" transform="translate(150.8 14.8) scale(.3056)"><rect width="322" height="670" fill="#fff"/><text x="30" y="36" font-size="15" font-weight="600" fill="#000">9:41</text><rect x="270" y="26" width="24" height="12" rx="3.5" fill="none" stroke="#000" stroke-width="1.2" opacity=".5"/><rect x="272" y="28" width="18" height="8" rx="2" fill="#000"/><path d="M30 66l-8 8 8 8" fill="none" stroke="#007AFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="38" y="79.5" font-size="15" fill="#007AFF">Search</text><image href="apple-touch-icon.png" x="24" y="100" width="88" height="88" clip-path="url(#g-icon)"/><text x="126" y="124" font-size="22" font-weight="700" fill="#000">LAAS</text><text x="126" y="144" font-size="13" fill="#8E8E93">Secure Keyless Access</text><g class="g-press"><rect x="126" y="158" width="72" height="30" rx="15" fill="#007AFF"/><text x="162" y="178.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Get</text></g><path d="M24 208h274M24 262h274" stroke="#E5E5EA" stroke-width="1"/><text x="62" y="226" text-anchor="middle" font-size="9" font-weight="600" fill="#8E8E93">AGE</text><text x="62" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#6E6E73">4+</text><text x="161" y="226" text-anchor="middle" font-size="9" font-weight="600" fill="#8E8E93">CATEGORY</text><text x="161" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#6E6E73">Lifestyle</text><text x="260" y="226" text-anchor="middle" font-size="9" font-weight="600" fill="#8E8E93">DEVELOPER</text><text x="260" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#6E6E73">LAAS</text><image href="img/guides/app-welcome.webp" x="24" y="284" width="128" height="277" preserveAspectRatio="xMidYMin slice" clip-path="url(#g-shot0)"/><image href="img/guides/app-locks.webp" x="164" y="284" width="128" height="277" preserveAspectRatio="xMidYMin slice" clip-path="url(#g-shot1)"/><image href="img/guides/app-serial.webp" x="304" y="284" width="128" height="277" preserveAspectRatio="xMidYMin slice" clip-path="url(#g-shot2)"/><rect x="102" y="654" width="118" height="5" rx="2.5" fill="#000"/></g></g>
+          <use href="#g-frame" x="150" y="14" width="100" height="206"/>
+          <circle class="g-tap" cx="200.3" cy="67.7" r="15"/>
+        </svg>
+      </div>
+      <p class="gbadges">
+        <a href="https://apps.apple.com/us/app/laas/id6779572946" rel="noopener"><img src="img/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        <a href="https://play.google.com/store/apps/details?id=me.laas.app" rel="noopener"><img src="img/badges/google-play-badge.png?v=2" alt="Get it on Google Play" width="134" height="40" loading="lazy"></a>
+      </p>
+    </div>
+  </li>
+
+  <li class="gstep">
+    <h2 class="gstep__head"><button type="button" class="gstep__tab" aria-controls="gstep-2" aria-expanded="false"><span class="gcard__n">2</span><span>Pair your lock and phone.</span></button></h2>
+    <div class="gstep__body gcard" id="gstep-2" data-steps>
+      <p class="gstep__lead">Before you mount it.</p>
+      <div class="gstage">
+        <svg class="gfx" viewBox="12 0 400 300" aria-hidden="true">
+          <g class="g-scene" data-scene>
+            <image href="img/guides/app-welcome.webp" x="59" y="23" width="122" height="254" preserveAspectRatio="xMidYMin slice" clip-path="url(#g-scr)"/>
+            <use href="#g-frame" x="58" y="22" width="124" height="256"/>
+            <circle class="g-tap g-tap--w" cx="120" cy="209.3" r="24"/>
+            <image href="img/guides/lock.webp" x="214" y="74" width="152" height="152"/>
+          </g>
+          <g class="g-scene" data-scene>
+            <image href="img/guides/app-serial.webp" x="59" y="23" width="122" height="254" preserveAspectRatio="xMidYMin slice" clip-path="url(#g-scr)"/>
+            <use href="#g-frame" x="58" y="22" width="124" height="256"/>
+            <rect class="g-mark" x="63.9" y="97.6" width="107.3" height="21.2" rx="5.4"/>
+            <image href="img/guides/end.webp" x="204" y="84" width="176" height="132" clip-path="url(#g-crop-s)"/>
+            <circle class="g-tap" cx="270" cy="131.5" r="24"/>
+          </g>
+          <g class="g-scene" data-scene>
+            <g clip-path="url(#g-scr)"><g class="g-ui" transform="translate(59 23) scale(.3789)"><rect width="322" height="670" fill="#fff"/><text x="30" y="36" font-size="15" font-weight="600" fill="#1E2A2D">9:41</text><rect x="270" y="26" width="24" height="12" rx="3.5" fill="none" stroke="#1E2A2D" stroke-width="1.2" opacity=".5"/><rect x="272" y="28" width="18" height="8" rx="2" fill="#1E2A2D"/><path d="M277 62l11 11m0-11l-11 11" fill="none" stroke="#1E2A2D" stroke-width="1.7" stroke-linecap="round"/><text x="161" y="72" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1E2A2D">Add Lock</text><text x="24" y="118" font-size="13.5" fill="#56646A">Name</text><rect x="24" y="128" width="274" height="46" rx="10" fill="#F1F4F7" stroke="#E3E8EC"/><text x="38" y="156" font-size="14.5" fill="#1E2A2D"><tspan class="g-d" style="--i:0">b</tspan><tspan class="g-d" style="--i:1">i</tspan><tspan class="g-d" style="--i:2">k</tspan><tspan class="g-d" style="--i:3">e</tspan></text><text x="24" y="206" font-size="13.5" fill="#56646A">Create New Group</text><rect x="24" y="216" width="274" height="46" rx="10" fill="#F1F4F7" stroke="#E3E8EC"/><text x="38" y="244" font-size="14.5" fill="#1E2A2D">My Locks</text><g class="g-press g-wait"><rect x="24" y="574" width="274" height="42" rx="21" fill="#458A8F"/><text x="161" y="600" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">Continue</text></g><rect x="102" y="654" width="118" height="5" rx="2.5" fill="#1E2A2D"/></g></g>
+            <use href="#g-frame" x="58" y="22" width="124" height="256"/>
+            <circle class="g-tap g-wait" cx="120" cy="248.4" r="20"/>
+            <image href="img/guides/lock.webp" x="214" y="74" width="152" height="152"/>
+          </g>
+        </svg>
+      </div>
+      <ol class="gsteps">
+        <li><button type="button" data-step><b>Add New Lock.</b><span>Open LAAS and tap Add New Lock on the welcome screen. Allow Bluetooth access when your phone asks.</span></button></li>
+        <li><button type="button" data-step><b>Enter the serial number.</b><span>Stand beside your lock and enter the 8-digit serial number printed on it.</span></button></li>
+        <li><button type="button" data-step><b>Name your lock.</b><span>Give your lock a name, then tap Continue.</span></button></li>
+      </ol>
+      <a class="link gcard__more" href="https://laaslocks.com/help/app/#guide-animation">Read the illustrated steps →</a>
+    </div>
+  </li>
+
+  <li class="gstep" id="mount">
+    <h2 class="gstep__head"><button type="button" class="gstep__tab" aria-controls="gstep-3" aria-expanded="false"><span class="gcard__n">3</span><span>Mount your lock.</span></button></h2>
+    <div class="gstep__body gcard" id="gstep-3">
+      <p class="gstep__lead">Does your bike have mounting holes? Look near the rear wheel.</p>
+      <div class="gchoices">
+        <a class="gchoice" href="https://laaslocks.com/help/installation/frame/">
+          <svg class="gfx" viewBox="0 0 240 150" aria-hidden="true" data-loop data-ms="7200">
+            <path class="g-tube" d="M92-8h44l40 166h-44z"/>
+            <circle class="g-w" cx="127.5" cy="46" r="7"/><circle class="g-ink" cx="127.5" cy="46" r="3"/>
+            <circle class="g-w" cx="142" cy="106" r="7"/><circle class="g-ink" cx="142" cy="106" r="3"/>
+            <circle class="g-ring" cx="127.5" cy="46" r="15"/><circle class="g-ring g-ring--b" cx="142" cy="106" r="15"/>
+          </svg>
+          <h3>My bike has mounting holes.</h3>
+          <p>Use the screws that come with the lock.</p>
+          <span class="link">Show me how →</span>
+        </a>
+        <a class="gchoice" href="https://laaslocks.com/help/installation/flex/">
+          <svg class="gfx" viewBox="0 0 240 150" aria-hidden="true" data-loop data-ms="7200">
+            <path class="g-tube" d="M92-8h44l40 166h-44z"/>
+            <path class="g-strap" pathLength="100" d="M96 58q30 16 60-12"/><path class="g-strap g-strap--b" pathLength="100" d="M110 116q30 16 60-12"/>
+          </svg>
+          <h3>My bike has no mounting holes.</h3>
+          <p>Use Flex-Mount.</p>
+          <span class="link">Show me how →</span>
+        </a>
+      </div>
+    </div>
+  </li>
+
+  <li class="gstep">
+    <h2 class="gstep__head"><button type="button" class="gstep__tab" aria-controls="gstep-4" aria-expanded="false"><span class="gcard__n">4</span><span>Add your bike to Apple Find My.</span></button></h2>
+    <div class="gstep__body gcard" id="gstep-4" data-steps>
+      <p class="gstep__lead">Using Android? An older compatible iPad works too.</p>
+      <div class="gstage">
+        <svg class="gfx" viewBox="0 0 400 300" aria-hidden="true">
+          <g class="g-scene" data-scene>
+            <image href="img/guides/end.webp" x="40" y="30" width="320" height="240" clip-path="url(#g-crop)"/>
+            <circle class="g-tap3 g-tap3--a" cx="197" cy="140" r="36"/><circle class="g-tap3 g-tap3--b" cx="197" cy="140" r="36"/><circle class="g-tap3 g-tap3--c" cx="197" cy="140" r="36"/>
+            <g class="g-pips"><circle class="g-pip g-pip--a" cx="286" cy="62" r="8"/><circle class="g-pip g-pip--b" cx="310" cy="62" r="8"/><circle class="g-pip g-pip--c" cx="334" cy="62" r="8"/></g>
+          </g>
+          <g class="g-scene" data-scene>
+            <image href="img/guides/end.webp" x="40" y="30" width="320" height="240" clip-path="url(#g-crop)"/>
+            <circle class="g-halo" cx="197" cy="140" r="46"/><circle class="g-halo g-halo--in" cx="197" cy="140" r="26"/>
+          </g>
+          <g class="g-scene" data-scene>
+            <image href="img/guides/findmy-items.webp" x="139" y="23" width="122" height="254" preserveAspectRatio="none" clip-path="url(#g-scr-f)"/>
+            <use href="#g-frame" x="138" y="22" width="124" height="256"/>
+            <circle class="g-tap" cx="171" cy="223.5" r="16"/>
+            <g class="g-pop g-ios"><rect x="147" y="168" width="106" height="46" rx="9" fill="#fff" stroke="#D1D1D6" stroke-width=".6"/><path d="M147 191h106" stroke="#E5E5EA" stroke-width=".6"/><text x="156" y="183.5" font-size="8.6" fill="#000">Add AirTag</text><text x="156" y="206.5" font-size="8.6" fill="#000">Add Other Item</text><circle class="g-tap g-wait" cx="200" cy="203" r="18"/></g>
+          </g>
+          <g class="g-scene" data-scene>
+            <image href="img/guides/findmy-items.webp" x="139" y="23" width="122" height="254" preserveAspectRatio="none" clip-path="url(#g-scr-f)"/>
+            <rect x="139" y="23" width="122" height="254" fill="#000" opacity=".3" clip-path="url(#g-scr-f)"/><g class="g-ios"><rect x="145" y="124" width="110" height="146" rx="20" fill="#fff"/><circle cx="241" cy="138" r="7" fill="#EEEEF0"/><path d="M238.3 135.3l5.4 5.4m0-5.4l-5.4 5.4" stroke="#8E8E93" stroke-width="1.2" stroke-linecap="round"/><text x="200" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#000">Ring-Lock</text><image href="img/guides/lock.webp" x="168" y="158" width="64" height="64"/><g class="g-press"><rect x="155" y="232" width="90" height="26" rx="13" fill="#007AFF"/><text x="200" y="249" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Connect</text></g></g>
+            <use href="#g-frame" x="138" y="22" width="124" height="256"/>
+            <circle class="g-tap" cx="200" cy="245" r="19"/>
+          </g>
+        </svg>
+      </div>
+      <ol class="gsteps">
+        <li><button type="button" data-step><b>Press three times.</b><span>Press the button on the side of your lock three times.</span></button></li>
+        <li><button type="button" data-step><b>Look for the blinking light.</b><span>The LED blinks. Pairing mode stays active for ten minutes.</span></button></li>
+        <li><button type="button" data-step><b>Open Apple Find My.</b><span>On your iPhone or iPad, open Find My. Go to Items, tap +, then Add Other Item.</span></button></li>
+        <li><button type="button" data-step><b>Connect your lock.</b><span>Select Ring-Lock when it appears, tap Connect, then follow the steps to name it.</span></button></li>
+      </ol>
+      <a class="link gcard__more" href="https://laaslocks.com/help/find-my/">Read the illustrated steps →</a>
+    </div>
+  </li>
+</ol>
+
+<!-- everyday use: three drawings that loop -->
+<section class="gsec" id="guides" aria-labelledby="everyday-h">
+  <p class="kicker">Find your guide</p>
+  <h2 class="h-xl" id="everyday-h">Everyday use.</h2>
+  <div class="gtrio">
+    <a class="gcard gcard--link" href="https://laaslocks.com/help/locking/">
+      <div class="gstage">
+        <div class="gfx glottie" data-lottie="locking" data-box="-122 166 1513 1040" data-still="200" data-ms="7000" aria-hidden="true"></div>
+      </div>
+      <h3>Lock &amp; unlock</h3>
+      <p>By hand. With the app.</p>
+      <span class="link">Read the illustrated steps →</span>
+    </a>
+    <a class="gcard gcard--link" href="https://laaslocks.com/help/sharing/">
+      <div class="gstage">
+        <svg class="gfx" viewBox="0 0 320 220" aria-hidden="true" data-loop data-ms="5600">
+          <g clip-path="url(#g-scr-a)"><g class="g-ui" transform="translate(34.65 28.64) scale(.2444)"><rect width="322" height="670" fill="#fff"/><text x="30" y="36" font-size="15" font-weight="600" fill="#1E2A2D">9:41</text><rect x="270" y="26" width="24" height="12" rx="3.5" fill="none" stroke="#1E2A2D" stroke-width="1.2" opacity=".5"/><rect x="272" y="28" width="18" height="8" rx="2" fill="#1E2A2D"/><path d="M277 62l11 11m0-11l-11 11" fill="none" stroke="#1E2A2D" stroke-width="1.7" stroke-linecap="round"/><text x="161" y="72" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1E2A2D">Shared with</text><text x="24" y="122" font-size="13.5" fill="#56646A">Who are you inviting?</text><rect x="24" y="138" width="274" height="46" rx="10" fill="#F1F4F7" stroke="#E3E8EC"/><circle cx="33" cy="207" r="8" fill="none" stroke="#458A8F" stroke-width="1.6"/><circle cx="33" cy="207" r="4.2" fill="#458A8F"/><text x="50" y="212" font-size="13.5" fill="#56646A">Guest</text><circle cx="123" cy="207" r="8" fill="none" stroke="#6B777C" stroke-width="1.6"/><text x="140" y="212" font-size="13.5" fill="#56646A">Owner</text><rect x="24" y="232" width="274" height="44" rx="22" fill="#458A8F"/><text x="152" y="259.5" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">Share</text><path d="M190 257v-10m-4 3.6l4-4 4 4m-7 4.4v5.4a1.5 1.5 0 0 0 1.5 1.5h9" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-6 -4)"/><text x="24" y="318" font-size="13.5" fill="#56646A">Group Members</text><rect x="24" y="332" width="274" height="50" rx="10" fill="#F6F8FA"/><circle cx="53" cy="357" r="17" fill="#3F7375"/><text x="53" y="361.5" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">M</text><text x="82" y="354" font-size="12.5" fill="#1E2A2D">Me</text><text x="82" y="369" font-size="10.5" fill="#458A8F">Owner</text><rect x="102" y="654" width="118" height="5" rx="2.5" fill="#1E2A2D"/></g></g>
+          <use href="#g-frame" x="34" y="28" width="80" height="165"/>
+          <circle class="g-tap g-tap--share" cx="74" cy="90.7" r="17"/>
+          <g clip-path="url(#g-scr-b)">
+            <image href="img/guides/app-empty.webp" x="206.65" y="28.64" width="78.7" height="163.7" preserveAspectRatio="xMidYMin slice"/>
+            <image class="g-arrive" href="img/guides/app-locks.webp" x="206.65" y="28.64" width="78.7" height="163.7" preserveAspectRatio="xMidYMin slice"/>
+          </g>
+          <use href="#g-frame" x="206" y="28" width="80" height="165"/>
+          <g class="g-chip"><rect class="g-w g-thin" x="122" y="97" width="46" height="22" rx="11"/><path class="g-linkicon" d="M139 108h12M141 103.5h-2.5a4.5 4.5 0 0 0 0 9H141M149 103.5h2.5a4.5 4.5 0 0 1 0 9H149"/></g>
+        </svg>
+      </div>
+      <h3>Share your bike</h3>
+      <p>Send, receive and manage access.</p>
+      <span class="link">Read the illustrated steps →</span>
+    </a>
+    <a class="gcard gcard--link" href="https://laaslocks.com/help/charging/">
+      <div class="gstage">
+        <div class="gfx glottie" data-lottie="charging" data-box="-181 71 1513 1040" data-still="300" data-ms="8000" aria-hidden="true"></div>
+      </div>
+      <h3>Charge your lock</h3>
+      <p>USB-C and the charging light.</p>
+      <span class="link">Read the illustrated steps →</span>
+    </a>
+  </div>
+  <p class="gextras"><a class="link" href="https://laaslocks.com/help/videos/">All video guides →</a><a class="link" href="https://laaslocks.com/help/app-settings/">App settings →</a></p>
+</section>
+
+<!-- the manual -->
+<section class="gsec" id="manual" aria-labelledby="manual-h">
+  <a class="guide" href="https://laaslocks.com/help/manual/">
+    <div class="guide__copy">
+      <p class="kicker">The manual</p>
+      <h2 class="h-xl" id="manual-h">Keep this one handy.</h2>
+      <p class="lead">Pair. Mount. Ride.</p>
+      <span class="link">Open manual →</span>
+    </div>
+    <div class="guide__pic"><picture><source type="image/webp" srcset="img/lock-steel-720.webp 720w, img/lock-steel-1280.webp 1280w, img/lock-steel-1800.webp 1800w" sizes="(min-width: 900px) 40vw, 80vw"><img src="img/lock-steel-1280.webp" alt="The LAAS Ring-Lock in steel" width="1800" height="1800" loading="lazy" decoding="async"></picture></div>
+  </a>
+  <p class="gextras"><a class="link" href="https://laaslocks.com/help-assets/LAAS-Ring-Lock-Manual.pdf">Download the illustrated manual ↓</a></p>
+</section>
+
+<!-- questions -->
+<section class="gsec gask" id="questions" aria-labelledby="ask-h">
+  <p class="kicker">Questions &amp; answers</p>
+  <h2 class="h-xl" id="ask-h">Looking for something else?</h2>
+  <form class="search" action="faq.html" method="get" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input type="search" name="q" placeholder="Search, e.g. battery, insurance, returns" aria-label="Search the questions" autocomplete="off">
+  </form>
+  <a class="link" href="faq.html">Browse all questions →</a>
+</section>
+
+<!-- contact -->
+<section class="help help--photo" id="contact" aria-labelledby="contact-h">
+  <div class="help__photo"><picture><source type="image/avif" srcset="img/wide-phone-800.avif 800w, img/wide-phone-1400.avif 1400w, img/wide-phone-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="img/wide-phone-800.webp 800w, img/wide-phone-1400.webp 1400w, img/wide-phone-1920.webp 1920w" sizes="100vw"><img src="img/wide-phone-1400.webp" alt="She reads a message on her phone" width="1920" height="1200" loading="lazy" decoding="async"></picture></div>
+  <div class="help__top">
+    <div class="help__head">
+      <p class="kicker">Talk to us</p>
+      <h2 class="h-xl" id="contact-h">Contact LAAS.</h2>
+    </div>
+    <ul class="help__doors help__doors--2">
+      <li><a href="tel:+4531338213">+45 31 33 82 13<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      <li><a href="mailto:support@laaslocks.com">support@laaslocks.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="foot">
+  <div class="foot__top">
+    <form class="news" id="news" novalidate>
+      <label for="news-mail" data-draft>News from LAAS</label>
+      <div class="news__row">
+        <input id="news-mail" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+        <button type="submit" data-draft>Sign up</button>
+      </div>
+      <p class="news__msg" role="status" aria-live="polite"></p>
+    </form>
+    <nav class="foot__nav" aria-label="Footer">
+      <ul>
+        <li><a href="./#buy">Ring-Lock</a></li>
+        <li><a href="shipping.html">Shipping</a></li>
+        <li><a href="shipping.html#returns">Returns</a></li>
+        <li><a href="promises.html#trial">57-day trial</a></li>
+      </ul>
+      <ul>
+        <li><a href="help.html">Help &amp; guides</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="https://laaslocks.com/app/">Get the app</a></li>
+        <li><a href="promises.html#keep-moving">Keep You Moving warranty</a></li>
+      </ul>
+      <ul>
+        <li><a href="about.html">About LAAS</a></li>
+        <li><a href="tel:+4531338213">Call LAAS</a></li>
+        <li><a href="mailto:support@laaslocks.com">support@laaslocks.com</a></li>
+        <li class="foot__social"><a href="https://www.instagram.com/laaslocks/" rel="noopener" aria-label="LAAS on Instagram"><img src="img/icons/instagram.svg" alt="" width="22" height="22" loading="lazy"></a><a href="https://www.facebook.com/laas" rel="noopener" aria-label="LAAS on Facebook"><img src="img/icons/facebook.svg" alt="" width="22" height="22" loading="lazy"></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot__base" data-nosnippet>
+    <img src="img/logo-white.svg" alt="LAAS" width="120" height="31" loading="lazy">
+    <p>Locks you can love. · © 2026 LAAS ApS · Designed in Copenhagen<br>Sankt Hans Gade 24E, st., 2200 København N · CVR 40942491 · <a href="tel:+4531338213">+45 31 33 82 13</a> · <a href="terms.html">Terms of sale</a> · <a href="privacy.html">Privacy</a> · <button type="button" class="foot__cookies" data-consent-open>Cookies</button></p>
+    <p class="fine">Apple, Find My, iPhone, iPad, iPadOS, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license.</p>
+  </div>
+</footer>
+
+<!-- Cart -->
+<dialog class="cart" id="cart" aria-labelledby="cart-h">
+  <div class="cart__head">
+    <h2 id="cart-h">Your cart</h2>
+    <button type="button" class="cart__x" data-cart-close aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cart__body">
+    <ul class="cart__lines" id="cart-lines"></ul>
+    <!-- the way to free shipping: two locks ship free, and the second one costs less (texts from today's cart) -->
+    <div class="cart__ship" id="cart-ship" hidden>
+      <p id="cart-ship-msg" aria-live="polite"></p>
+      <div class="cart__pick" role="radiogroup" aria-label="Finish of the second lock">
+        <button type="button" role="radio" aria-checked="false" data-second="steel" aria-label="Steel" title="Steel"><i style="--c:#C5C8CA"></i></button>
+        <button type="button" role="radio" aria-checked="false" data-second="black" aria-label="Black" title="Black"><i style="--c:#1E1F20"></i></button>
+        <button type="button" role="radio" aria-checked="false" data-second="copper" aria-label="Copper" title="Copper"><i style="--c:#B07249"></i></button>
+      </div>
+      <button type="button" class="cart__more" data-cart-second></button>
+      <i class="cart__meter" aria-hidden="true"></i>
+    </div>
+    <p class="cart__empty" id="cart-empty">Your cart is empty.</p>
+  </div>
+  <div class="cart__sum" id="cart-sum" hidden>
+    <dl>
+      <div data-row="offer" hidden><dt>Second-lock offer</dt><dd data-sum="offer"></dd></div>
+      <div><dt>Shipping</dt><dd data-sum="ship"></dd></div>
+      <div class="cart__total"><dt>Total</dt><dd data-sum="total"></dd></div>
+    </dl>
+    <a class="btn btn--pri btn--l" id="checkout" href="#" rel="noopener">Check out</a>
+    <p class="fine">Prices include VAT. 57-day trial: Fall in love or your money back</p>
+  </div>
+</dialog>
+
+<!-- Cookies -->
+<div class="consent" id="consent" role="region" aria-label="Cookies" hidden>
+  <p>We would like to use Google Analytics cookies to see how the site is used, and marketing cookies to measure our ads. Only if you say yes. <a href="privacy.html#cookies">Read more about cookies</a></p>
+  <div class="consent__btns">
+    <button type="button" class="btn btn--sec" data-consent="no">Decline</button>
+    <button type="button" class="btn btn--sec" data-consent="yes">Accept all</button>
+  </div>
+</div>
+
+<script src="js/site.js?v=db9689bd" defer></script>
+<script src="js/guides.js?v=3bcba38e" defer></script>
+</body>
+</html>
